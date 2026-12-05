@@ -2262,19 +2262,59 @@ async function hapusProdukAdmin(id) {
             statusNormal(p.status) === "diproses"
         ).length;
 
-        const jumlahSelesai = daftarPesanan.filter(p =>
+        
+        // 3. Hitung statistik Selesai dan Penjualan bulan berjalan
+        // Menggunakan zona waktu Jepang (Asia/Tokyo)
+
+        const bagianTanggalTokyo = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Tokyo",
+            year: "numeric",
+            month: "2-digit"
+        }).formatToParts(new Date());
+
+        const tahunTokyo = Number(
+            bagianTanggalTokyo.find(p => p.type === "year").value
+        );
+
+        const bulanTokyo = Number(
+            bagianTanggalTokyo.find(p => p.type === "month").value
+        );
+
+        // Awal bulan Jepang dikonversi ke UTC
+        const offsetTokyo = 9 * 60 * 60 * 1000;
+
+        const awalBulanTokyo = new Date(
+            Date.UTC(tahunTokyo, bulanTokyo - 1, 1) - offsetTokyo
+        ).toISOString();
+
+        const awalBulanBerikutnyaTokyo = new Date(
+            Date.UTC(tahunTokyo, bulanTokyo, 1) - offsetTokyo
+        ).toISOString();
+
+        // Ambil pesanan yang dibuat pada bulan berjalan
+        const { data: pesananBulanan, error: errorBulanan } =
+            await supabaseClient
+                .from("pesanan")
+                .select("total, status, created_at")
+                .gte("created_at", awalBulanTokyo)
+                .lt("created_at", awalBulanBerikutnyaTokyo);
+
+        if (errorBulanan) throw errorBulanan;
+
+        const daftarPesananBulanan = pesananBulanan || [];
+
+        // Hitung pesanan selesai bulan ini
+        const pesananSelesaiBulanan = daftarPesananBulanan.filter(p =>
             statusNormal(p.status) === "selesai"
-        ).length;
+        );
 
-        // Total penjualan dihitung dari pesanan selesai
-        const totalPenjualan = daftarPesanan
-            .filter(p => statusNormal(p.status) === "selesai")
-            .reduce((total, p) => total + Number(p.total || 0), 0);
+        const jumlahSelesai = pesananSelesaiBulanan.length;
 
-        document.querySelector("#stat-pesanan-baru").textContent = jumlahBaru;
-        const notifikasiBaru = document.querySelector(
-    "#notifikasi-pesanan-baru"
-);
+        // Total penjualan bulan ini
+        const totalPenjualan = pesananSelesaiBulanan.reduce(
+            (total, p) => total + Number(p.total || 0),
+            0
+        );
 
 if (notifikasiBaru) {
     notifikasiBaru.style.display =
