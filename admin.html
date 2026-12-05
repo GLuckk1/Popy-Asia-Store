@@ -2316,10 +2316,17 @@ async function hapusProdukAdmin(id) {
             0
         );
 
-if (notifikasiBaru) {
-    notifikasiBaru.style.display =
-        jumlahBaru > 0 ? "inline-block" : "none";
-}
+
+        // Notifikasi pesanan baru
+        const notifikasiBaru = document.querySelector(
+            "#notifikasi-pesanan-baru"
+        );
+
+        if (notifikasiBaru) {
+            notifikasiBaru.style.display =
+                jumlahBaru > 0 ? "inline-block" : "none";
+        }
+
         document.querySelector("#stat-pesanan-proses").textContent = jumlahProses;
         document.querySelector("#stat-pesanan-selesai").textContent = jumlahSelesai;
         document.querySelector("#stat-total-penjualan").textContent =
