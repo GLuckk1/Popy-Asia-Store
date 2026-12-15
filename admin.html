@@ -1093,12 +1093,14 @@ async function simpanProdukAdmin(event) {
 });
 
     } catch (error) {
-        console.error("Kesalahan menyimpan produk:", error);
-        pesan.textContent = "Terjadi kesalahan saat memproses foto. Silakan coba lagi.";
+    console.error("Kesalahan menyimpan produk:", error);
 
-    } finally {
-        tombol.disabled = false;
-    }
+    pesan.textContent =
+        "Gagal: " + (error.name || "Error") +
+        " - " + (error.message || "Tidak diketahui");
+
+} finally {
+    tombol.disabled = false;
 }
     
 
