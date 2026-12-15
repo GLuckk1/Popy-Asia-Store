@@ -2081,7 +2081,7 @@ async function simpanPerubahanProdukAdmin(event) {
                 ? fotoEditProdukBaru.name.split(".").pop().toLowerCase()
                 : "jpg";
 
-            const namaFile = `${crypto.randomUUID()}.${ekstensi}`;
+            const namaFile = `produk-${Date.now()}-${Math.random().toString(36).slice(2)}.${ekstensi}`;
 
             const { data: hasilUpload, error: errorUpload } =
                 await supabaseClient
