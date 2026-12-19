@@ -925,6 +925,10 @@ if (tombolKembaliKategori) {
     if (checkout) checkout.classList.remove("halaman-aktif");
 
     ubahMenuAktif("home");
+    window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
 }
 
 
