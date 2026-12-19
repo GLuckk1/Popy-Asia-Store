@@ -338,84 +338,53 @@ function tampilkanStok() {
 
 }
 
-
-// ==========================================
-// TAMBAH JUMLAH PRODUK
-// ==========================================
-
 function tambahProduk(index) {
+    const produk = keranjang[index];
 
-    const produk =
-        keranjang[index];
+    if (!produk) return;
 
-    // Cek stok
     if (stokProduk[produk.nama] <= 0) {
-
         alert("Maaf, stok " + produk.nama + " sudah habis.");
-
         return;
-
     }
 
     produk.jumlah++;
-
-    // Kurangi stok
     stokProduk[produk.nama]--;
 
+    simpanKeranjang();
     tampilkanKeranjang();
-
     tampilkanStok();
-
 }
 
-
-// ==========================================
-// KURANGI JUMLAH PRODUK
-// ==========================================
-
 function kurangiProduk(index) {
+    const produk = keranjang[index];
 
-    const produk =
-        keranjang[index];
+    if (!produk) return;
 
     produk.jumlah--;
-
-    // Kembalikan stok
     stokProduk[produk.nama]++;
 
     if (produk.jumlah <= 0) {
-
         keranjang.splice(index, 1);
-
     }
 
+    simpanKeranjang();
     tampilkanKeranjang();
-
     tampilkanStok();
-
 }
-
-
-// ==========================================
-// HAPUS PRODUK
-// ==========================================
 
 function hapusProduk(index) {
+    const produk = keranjang[index];
 
-    const produk =
-        keranjang[index];
+    if (!produk) return;
 
-    // Kembalikan semua stok
     stokProduk[produk.nama] += produk.jumlah;
-
     keranjang.splice(index, 1);
 
+    simpanKeranjang();
     tampilkanKeranjang();
-
     tampilkanStok();
-
 }
-
 
 // ==========================================
 // HITUNG TOTAL CHECKOUT
@@ -731,7 +700,7 @@ console.log(
 // JALANKAN SAAT WEBSITE DIBUKA
 // ==========================================
 
-tampilkanKeranjang();
+muatKeranjangTersimpan();
 // ==========================================
 // PENCARIAN + FILTER KATEGORI
 // ==========================================
