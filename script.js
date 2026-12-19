@@ -31,6 +31,47 @@ document.querySelectorAll(".produk-card").forEach(function(kartu) {
 });
 
 // ==========================================
+// SIMPAN KERANJANG KE LOCAL STORAGE
+// ==========================================
+
+function simpanKeranjang() {
+    try {
+        localStorage.setItem(
+            "popyAsiaKeranjang",
+            JSON.stringify(keranjang)
+        );
+    } catch (error) {
+        console.error("Gagal menyimpan keranjang:", error);
+    }
+}
+
+
+// ==========================================
+// MUAT KERANJANG SAAT WEBSITE DIBUKA
+// ==========================================
+
+function muatKeranjangTersimpan() {
+    try {
+        const dataTersimpan = localStorage.getItem(
+            "popyAsiaKeranjang"
+        );
+
+        if (dataTersimpan) {
+            const data = JSON.parse(dataTersimpan);
+
+            if (Array.isArray(data)) {
+                keranjang = data;
+            }
+        }
+    } catch (error) {
+        console.error("Gagal memuat keranjang:", error);
+        keranjang = [];
+    }
+
+    tampilkanKeranjang();
+}
+
+// ==========================================
 // TOMBOL TAMBAH KE KERANJANG
 // ==========================================
 
@@ -95,6 +136,7 @@ const harga = parseInt(hargaText.replace(/\D/g, ""), 10) || 0;
     // Kurangi stok
     stokProduk[nama]--;
 
+    simpanKeranjang();
     tampilkanKeranjang();
     tampilkanStok();
 });
