@@ -894,6 +894,15 @@ function bukaBeranda() {
     const checkout = document.querySelector("#checkout");
     const pencarian = document.querySelector("#bagian-pencarian");
 
+    // Sembunyikan tombol kembali kategori saat membuka Home
+const tombolKembaliKategori = document.getElementById(
+    "tombol-kembali-kategori"
+);
+
+if (tombolKembaliKategori) {
+    tombolKembaliKategori.style.display = "none";
+}
+
     if (home) home.style.display = "block";
     if (kategori) kategori.style.display = "none";
     if (produk) produk.style.display = "none";
