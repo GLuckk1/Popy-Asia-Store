@@ -668,12 +668,12 @@ console.log(
                 "\n" +
 
                 "Alamat: " +
-alamatDenganKodePos +
+                alamatDenganKodePos +
 
-"\n\n" +
+                "\n\n" +
 
-"Waktu Penerimaan Paket: " +
-waktuPenerimaan;
+                "Waktu Penerimaan Paket: " +
+                waktuPenerimaan;
 
 
             // ==================================
