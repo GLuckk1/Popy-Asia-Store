@@ -2732,14 +2732,17 @@ const { data: riwayat, error: errorRiwayat } = await supabaseClient
     // Pisahkan alamat dan waktu penerimaan paket
 const alamatLengkap = pelanggan?.alamat || "-";
 
-const bagianAlamat = alamatLengkap.split(
-    "\nWaktu penerimaan paket:"
+const bagianAlamat = alamatLengkap.match(
+    /^(.*?)\s*Waktu penerimaan paket:\s*(.*)$/is
 );
 
-const alamatTampil = bagianAlamat[0].trim() || "-";
+const alamatTampil = bagianAlamat
+    ? bagianAlamat[1].trim()
+    : alamatLengkap.trim();
 
-const waktuPenerimaan =
-    bagianAlamat[1]?.trim() || "Tidak ada preferensi";
+const waktuPenerimaan = bagianAlamat
+    ? bagianAlamat[2].trim()
+    : "Tidak ada preferensi";
 
     const alamatLengkap = pelanggan?.alamat || "-";
 
