@@ -496,6 +496,10 @@ if (formCheckout) {
             const alamat =
                 document.querySelector("#alamat").value.trim();
 
+            const waktuPenerimaan =
+    document.querySelector("#waktu-penerimaan").value ||
+    "Tidak ada preferensi";
+
             const alamatDenganKodePos = kodePos
                 ? "〒" + kodePos + " " + alamat
                 : alamat;
@@ -597,11 +601,13 @@ const { data: nomorPesanan, error } =
         {
             p_nama: nama,
             p_whatsapp: whatsapp,
-            p_alamat: alamatDenganKodePos,
+            p_alamat:
+                alamatDenganKodePos +
+                "\nWaktu penerimaan paket: " +
+                waktuPenerimaan,
             p_items: itemsPesanan
         }
     );
-
 
 if (error) {
 
