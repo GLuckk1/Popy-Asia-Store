@@ -2729,6 +2729,18 @@ const { data: riwayat, error: errorRiwayat } = await supabaseClient
     const aman = escapeHTML;
     const uang = nilai => "¥" + Number(nilai || 0).toLocaleString("ja-JP");
 
+    // Pisahkan alamat dan waktu penerimaan paket
+const alamatLengkap = pelanggan?.alamat || "-";
+
+const bagianAlamat = alamatLengkap.split(
+    "\nWaktu penerimaan paket:"
+);
+
+const alamatTampil = bagianAlamat[0].trim() || "-";
+
+const waktuPenerimaan =
+    bagianAlamat[1]?.trim() || "Tidak ada preferensi";
+
     const alamatLengkap = pelanggan?.alamat || "-";
 
 const bagianAlamat = alamatLengkap.split(
