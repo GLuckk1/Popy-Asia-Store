@@ -2744,17 +2744,7 @@ const waktuPenerimaan = bagianAlamat
     ? bagianAlamat[2].trim()
     : "Tidak ada preferensi";
 
-    const alamatLengkap = pelanggan?.alamat || "-";
-
-const bagianAlamat = alamatLengkap.split(
-    "\nWaktu penerimaan paket:"
-);
-
-const alamatTampil = bagianAlamat[0].trim() || "-";
-
-const waktuPenerimaan =
-    bagianAlamat[1]?.trim() || "Tidak ada preferensi";
-
+   
     konten.innerHTML = `
         <div id="nota-pesanan" style="background:white;color:black;padding:24px;max-width:800px;">
             
