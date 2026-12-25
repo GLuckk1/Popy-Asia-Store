@@ -2729,6 +2729,17 @@ const { data: riwayat, error: errorRiwayat } = await supabaseClient
     const aman = escapeHTML;
     const uang = nilai => "¥" + Number(nilai || 0).toLocaleString("ja-JP");
 
+    const alamatLengkap = pelanggan?.alamat || "-";
+
+const bagianAlamat = alamatLengkap.split(
+    "\nWaktu penerimaan paket:"
+);
+
+const alamatTampil = bagianAlamat[0].trim() || "-";
+
+const waktuPenerimaan =
+    bagianAlamat[1]?.trim() || "Tidak ada preferensi";
+
     konten.innerHTML = `
         <div id="nota-pesanan" style="background:white;color:black;padding:24px;max-width:800px;">
             
@@ -2799,7 +2810,11 @@ const { data: riwayat, error: errorRiwayat } = await supabaseClient
         <h3>Data Pelanggan</h3>
         <p>Nama: ${aman(pelanggan?.nama || "-")}</p>
         <p>WhatsApp: ${aman(pelanggan?.whatsapp || "-")}</p>
-        <p>Alamat: ${aman(pelanggan?.alamat || "-")}</p>
+        <p>Alamat: ${aman(alamatTampil)}</p>
+<p>
+    Waktu Penerimaan:
+    <strong>${aman(waktuPenerimaan)}</strong>
+</p>
     </div>
 
 </div>
