@@ -2818,16 +2818,21 @@ const waktuPenerimaan =
         <p id="pesan-status-pesanan"></p>
     </div>
 
-    <div>
-        <h3>Data Pelanggan</h3>
-        <p>Nama: ${aman(pelanggan?.nama || "-")}</p>
-        <p>WhatsApp: ${aman(pelanggan?.whatsapp || "-")}</p>
-        <p>Alamat: ${aman(alamatTampil)}</p>
-<p>
-    Waktu Penerimaan:
-    <strong>${aman(waktuPenerimaan)}</strong>
-</p>
-    </div>
+   
+<div>
+    <h3>Data Pelanggan</h3>
+
+    <p>Nama: ${aman(pelanggan?.nama || "-")}</p>
+
+    <p>WhatsApp: ${aman(pelanggan?.whatsapp || "-")}</p>
+
+    <p>Alamat: ${aman(alamatTampil)}</p>
+
+    <p>
+        Waktu Penerimaan:
+        <strong>${aman(waktuPenerimaan)}</strong>
+    </p>
+</div>
 
 </div>
 
