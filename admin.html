@@ -2253,10 +2253,6 @@ async function hapusProdukAdmin(id) {
         if (errorPesanan) throw errorPesanan;
 
         const daftarPesanan = pesanan || [];
-        console.log(
-    "Status semua pesanan:",
-    daftarPesanan.map(p => p.status)
-);
 
         // 2. Hitung statistik berdasarkan status
         const statusNormal = status =>
@@ -2467,14 +2463,12 @@ function aktifkanRealtimePesananAdmin() {
     ".admin-nav-btn.active"
 )?.dataset.menu;
 
-console.log("Menu aktif saat Realtime:", menuAktif);
 
 if (menuAktif === "pesanan") {
     muatPesananAdmin();
 }
 
 if (menuAktif === "dashboard") {
-    console.log("Memanggil muatDashboardAdmin()");
     muatDashboardAdmin();
 }
 }
