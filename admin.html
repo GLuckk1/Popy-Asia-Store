@@ -2464,15 +2464,17 @@ function aktifkanRealtimePesananAdmin() {
     );
 
     const menuAktif = document.querySelector(
-        ".admin-nav-btn.active"
-    )?.dataset.menu;
+    ".admin-nav-btn.active"
+)?.dataset.menu;
 
-    if (menuAktif === "pesanan") {
-        muatPesananAdmin();
-    }
+console.log("Menu aktif saat Realtime:", menuAktif);
 
-    if (menuAktif === "dashboard") {
-    console.log("Realtime terdeteksi di Dashboard");
+if (menuAktif === "pesanan") {
+    muatPesananAdmin();
+}
+
+if (menuAktif === "dashboard") {
+    console.log("Memanggil muatDashboardAdmin()");
     muatDashboardAdmin();
 }
 }
