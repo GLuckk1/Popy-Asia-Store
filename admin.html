@@ -154,6 +154,8 @@ loginAdmin.addEventListener("submit", async function(event) {
 document.querySelector("#login-admin").style.display = "none";
 document.querySelector("#konten-admin").style.display = "block";
 
+aktifkanRealtimePesananAdmin();
+    
 console.log("Admin berhasil login:", data.user.id);
 });
 
