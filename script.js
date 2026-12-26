@@ -1728,24 +1728,30 @@ if (inputKodePos && inputAlamat) {
             const data = await response.json();
 
             if (data.status !== 200 || !data.results) {
-                alert("Kode pos tidak ditemukan. Silakan periksa kembali.");
                 return;
             }
 
-            const alamat = data.results[0];
+            // PENTING:
+            // Jangan timpa alamat jika sudah diisi oleh autofill HP
+            // atau sudah diketik pelanggan.
+            if (inputAlamat.value.trim() !== "") {
+                return;
+            }
 
-            // Isi alamat secara otomatis
+            const hasilAlamat = data.results[0];
+
+            // Isi alamat hanya jika kolom masih kosong
             inputAlamat.value = [
-                alamat.address1,
-                alamat.address2,
-                alamat.address3
+                hasilAlamat.address1,
+                hasilAlamat.address2,
+                hasilAlamat.address3
             ].filter(Boolean).join(" ");
 
         } catch (error) {
             console.error("Gagal mencari kode pos:", error);
-            alert("Gagal mengambil alamat. Periksa koneksi internet.");
         }
     });
 }
+
 
 // update deployment
